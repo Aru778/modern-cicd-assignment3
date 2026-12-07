@@ -1,0 +1,8 @@
+{
+  "name": "modern-cicd-assignment3",
+  "version": "1.0.0",
+  "description": "GitHub Actions matrix testing assignment",
+  "scripts": {
+    "test": "node app.test.js"
+  }
+}
