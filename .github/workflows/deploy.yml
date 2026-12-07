@@ -64,6 +64,7 @@ jobs:
         working-directory: node-app
         run: npm test
 
+
   secret-validation:
     name: Secure Secret Injection
     runs-on: ubuntu-latest
@@ -74,10 +75,24 @@ jobs:
           API_KEY: ${{ secrets.API_KEY }}
           CLOUD_TOKEN: ${{ secrets.CLOUD_TOKEN }}
         run: |
+          echo "Checking API_KEY availability..."
+          if [ -n "$API_KEY" ]; then
+            echo "API_KEY is available."
+          else
+            echo "API_KEY is missing."
+          fi
+
+          echo "Checking CLOUD_TOKEN availability..."
+          if [ -n "$CLOUD_TOKEN" ]; then
+            echo "CLOUD_TOKEN is available."
+          else
+            echo "CLOUD_TOKEN is missing."
+          fi
+
           if [ -z "$API_KEY" ] || [ -z "$CLOUD_TOKEN" ]; then
-            echo "Required secrets are not configured."
+            echo "Secret validation failed."
             exit 1
           fi
 
-          echo "API key and cloud token are configured."
-          echo "Secret values were not printed."
+          echo "Both encrypted secrets were injected successfully."
+
